@@ -1,7 +1,7 @@
 # Latency vs Throughput
 
 System Design · Performance Engineering · Backend Architecture
-![Latency-vs-Throughput](01-performance-and-scaling/01-latency-vs-throughput/diagrams/latencyvsthroughput.jpeg)
+![Latency-vs-Throughput](diagrams/latencyvsthroughput.jpeg)
 
 Aaj hum is concept ko bilkul zero se samjhenge aur phir Java Spring Boot ke practical example tak jayenge.
 
@@ -19,7 +19,7 @@ GET /api/products/101
 
 Server request receive karta hai, database se product fetch karta hai aur response return karta hai.
 
-![Request-Lifecycle](01-performance-and-scaling/01-latency-vs-throughput/diagrams/img.png)
+![Request-Lifecycle](diagrams/img.png)
 
 Agar API request ko complete hone mein 200 milliseconds lagte hain, toh us request ki latency approximately 200 ms hai.
 
@@ -44,7 +44,7 @@ Tumhare ShopSphere Product Service ko ek second mein 500 requests milti hain aur
 
 Toh throughput:
 
-![Requests Per Second](01-performance-and-scaling/01-latency-vs-throughput/diagrams/img_1.png)
+![Requests Per Second](diagrams/img_1.png)
 
 Throughput ko measure karne ke common units:
 
@@ -77,7 +77,7 @@ Ek simple example:
 
 Maan lo tumhare paas do backend servers hain:
 
-![backend servers](01-performance-and-scaling/01-latency-vs-throughput/diagrams/img_2.png)
+![backend servers](diagrams/img_2.png)
 
 Iska matlab ye hai ki high throughput ka matlab automatically low latency nahi hota.
 
@@ -136,7 +136,7 @@ Agar aapke paas 1 hi server thread (worker) hai:
 ## 6. Ek important formula: Little's Law
 
 Distributed systems mein ek useful relationship hai:
-![law](01-performance-and-scaling/01-latency-vs-throughput/diagrams/img_3.png)
+![law](diagrams/img_3.png)
 
 Yahan:
 
