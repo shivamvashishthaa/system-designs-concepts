@@ -53,23 +53,6 @@ public class ProductService {
         return toResponse(product);
     }
 
-    @Transactional(readOnly = true)
-    public List<ProductResponse> getAll() {
-        return productRepository.findAll()
-                .stream()
-                .map(this::toResponse)
-                .toList();
-    }
-
-    @Transactional(readOnly = true)
-    public List<ProductResponse> search(String name) {
-        return productRepository
-                .findByNameContainingIgnoreCase(name)
-                .stream()
-                .map(this::toResponse)
-                .toList();
-    }
-
     public ProductResponse update(Long id, ProductRequest request) {
 
         Product product = productRepository.findById(id)

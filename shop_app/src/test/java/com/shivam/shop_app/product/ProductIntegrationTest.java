@@ -5,7 +5,6 @@ import com.shivam.shop_app.product.entity.Product;
 import com.shivam.shop_app.product.repository.ProductRepository;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.web.server.LocalServerPort;
@@ -16,7 +15,6 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.test.context.DynamicPropertyRegistry;
 import org.springframework.test.context.DynamicPropertySource;
 import org.springframework.web.client.RestClient;
-
 import org.testcontainers.postgresql.PostgreSQLContainer;
 import org.testcontainers.junit.jupiter.Container;
 import org.testcontainers.junit.jupiter.Testcontainers;
@@ -59,7 +57,8 @@ class ProductIntegrationTest {
         this.restClient = RestClient.builder()
                 .baseUrl("http://localhost:" + port)
                 // 4xx/5xx par exception throw na kare, taaki ResponseEntity status check kar sakein
-                .defaultStatusHandler(HttpStatusCode::isError, (request, response) -> {})
+                .defaultStatusHandler(HttpStatusCode::isError, (request, response) -> {
+                })
                 .build();
     }
 
@@ -180,4 +179,33 @@ class ProductIntegrationTest {
         assertEquals(HttpStatus.NO_CONTENT, response.getStatusCode());
         assertFalse(productRepository.existsById(saved.getId()));
     }
+
+    @Test
+    void shouldReturnPaginatedProducts() {
+
+        for (int i = 1; i <= 12; i++) {
+            productRepository.save(
+                    new Product(
+                            "PAGE-" + i,
+                            "Product " + i,
+                            "Pagination test",
+                            new BigDecimal("1000.00")
+                    )
+            );
+        }
+
+        ResponseEntity<Map> response = restClient.get().uri("/api/v1/products?page=0&size=5")
+                .retrieve()
+                .toEntity(Map.class);
+
+        assertEquals(HttpStatus.OK, response.getStatusCode());
+
+        Map body = response.getBody();
+
+        assertNotNull(body);
+        assertEquals(5, ((java.util.List<?>) body.get("content")).size());
+        assertEquals(12, ((Number) body.get("totalElements")).intValue());
+        assertEquals(3, ((Number) body.get("totalPages")).intValue());
+    }
+
 }

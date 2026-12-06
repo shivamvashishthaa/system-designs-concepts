@@ -4,7 +4,7 @@
   <component name="MavenProjectsManager">
     <option name="originalFiles">
       <list>
-        <option value="$PROJECT_DIR$/shop_app/pom.xml" />
+        <option value="$PROJECT_DIR$/01-performance-and-scaling/04-CDN/shop_app/pom.xml" />
       </list>
     </option>
   </component>

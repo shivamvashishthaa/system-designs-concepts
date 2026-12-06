@@ -31,7 +31,7 @@ public class Product {
     @Column(nullable = false)
     private boolean active = true;
 
-    @Column(name = "created_at", nullable = false,
+    @Column(name = "created_at", nullable = true,
             insertable = false, updatable = false)
     @CurrentTimestamp(event = EventType.INSERT)
     private LocalDateTime createdAt;
